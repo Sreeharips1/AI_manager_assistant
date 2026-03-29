@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 220 14% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 10%;
+
+    --primary: 152 60% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 96%;
+    --secondary-foreground: 220 14% 20%;
+
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 152 40% 95%;
+    --accent-foreground: 152 60% 30%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 92%;
+    --input: 220 10% 92%;
+    --ring: 152 60% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --status-assigned: 220 10% 65%;
+    --status-in-progress: 215 80% 55%;
+    --status-completed: 152 60% 42%;
+    --status-rejected: 0 72% 55%;
+
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 220 10% 97%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 152 60% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 40% 95%;
+    --sidebar-accent-foreground: 152 60% 30%;
+    --sidebar-border: 220 10% 92%;
+    --sidebar-ring: 152 60% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .workflow-node {
+    @apply rounded-xl border bg-card p-4 shadow-sm transition-all duration-300;
+  }
+
+  .workflow-node-active {
+    @apply border-primary/30 bg-accent shadow-md;
+  }
+
+  .workflow-node-completed {
+    @apply border-primary bg-primary/5;
+  }
+
+  .workflow-arrow {
+    @apply text-muted-foreground/40 transition-colors duration-500;
+  }
+
+  .workflow-arrow-active {
+    @apply text-primary;
+  }
+
+  .task-card {
+    @apply rounded-xl border bg-card p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:border-primary/20;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .status-assigned {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .status-in-progress {
+    @apply bg-blue-50 text-blue-600;
+  }
+
+  .status-completed {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .status-rejected {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .section-card {
+    @apply rounded-2xl border bg-card p-6 shadow-sm;
+  }
+
+  .input-clean {
+    @apply rounded-lg border bg-background px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:bg-secondary active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2.5 text-sm font-medium text-destructive-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98];
+  }
+
+  .progress-track {
+    @apply h-2 w-full overflow-hidden rounded-full bg-muted;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-primary transition-all duration-700 ease-out;
+  }
+
+  .progress-fill-blue {
+    @apply h-full rounded-full bg-[hsl(var(--status-in-progress))] transition-all duration-700 ease-out;
+  }
+}
